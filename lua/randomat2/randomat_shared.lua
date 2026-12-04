@@ -147,7 +147,7 @@ function Randomat:CanRoleSpawn(role)
 
     if ROLE_STRINGS_RAW or ROLE_STRINGS then
         local cvar = "ttt_" .. (ROLE_STRINGS_RAW[role] or ROLE_STRINGS[role]) .. "_enabled"
-        return ConVarExists(cvar) and GetConVar(cvar):GetBool()
+        return cvars.Bool(cvar)
     end
 
     return false
