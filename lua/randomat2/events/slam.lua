@@ -65,10 +65,10 @@ end
 
 function EVENT:Condition()
     -- Don't run this when there is a sapper
-    if ROLE_SAPPER and ROLE_SAPPER ~= -1 then
+    if ROLE_SAPPER and ROLE_SAPPER ~= Randomat.MISSING_ROLE then
         for _, p in ipairs(self:GetAlivePlayers()) do
             if p:IsSapper() then
-                return false
+                return false, "There is a Sapper in the round"
             end
         end
     end
@@ -77,13 +77,13 @@ function EVENT:Condition()
     if cvars.Bool("ttt_paladin_explosion_immune", false) then
         for _, p in ipairs(self:GetAlivePlayers()) do
             if p:IsPaladin() then
-                return false
+                return false, "There is a Paladin in the round with explosion immunity"
             end
         end
     end
 
     local weaponid = GetConVar("randomat_slam_weaponid"):GetString()
-    return util.WeaponForClass(weaponid) ~= nil
+    return util.WeaponForClass(weaponid) ~= nil, "S.L.A.M. weapon not found: " .. weaponid
 end
 
 function EVENT:GetConVars()

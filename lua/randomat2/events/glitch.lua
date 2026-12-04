@@ -105,7 +105,7 @@ function EVENT:Condition()
         end
     end
 
-    return t >= min_traitors
+    return t >= min_traitors, "Not enough Traitors to start this event (need at least " .. min_traitors .. ")"
 end
 
 function EVENT:GetConVars()

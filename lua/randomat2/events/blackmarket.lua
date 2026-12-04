@@ -93,7 +93,7 @@ function EVENT:Condition()
         end
     end
 
-    return false
+    return false, "No living detective-like players found"
 end
 
 function EVENT:GetConVars()

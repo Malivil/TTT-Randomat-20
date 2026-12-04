@@ -71,7 +71,7 @@ function EVENT:Condition()
         -- If it is enabled, don't run this event if we have a bodysnatcher
         for _, v in player.Iterator() do
             if v:GetRole() == ROLE_BODYSNATCHER then
-                return false
+                return false, "A Bodysnatcher is in the round, which would conflict with this event"
             end
         end
     end

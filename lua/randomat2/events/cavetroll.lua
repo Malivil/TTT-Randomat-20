@@ -124,13 +124,13 @@ function EVENT:Condition()
     for _, p in ipairs(self:GetAlivePlayers()) do
         if Randomat:IsTraitorTeam(p) then
             has_traitor = true
-        -- This event make it easy for the guesser to guess roles and also can break the game for the cave troll that is turned into the guesser as they won't have their guessing device
-        elseif ROLE_GUESSER and p:IsRole(ROLE_GUESSER) then
-            return false
+        -- This event makes it easy for the guesser to guess roles and also can break the game for the cave troll that is turned into the guesser as they won't have their guessing device
+        elseif ROLE_GUESSER and ROLE_GUESSER ~= Randomat.MISSING_ROLE and p:IsRole(ROLE_GUESSER) then
+            return false, "A Guesser is alive, which would break the event"
         end
     end
 
-    return has_traitor
+    return has_traitor, "No traitors are alive"
 end
 
 function EVENT:GetConVars()

@@ -173,7 +173,7 @@ function EVENT:Condition()
     -- Check that this variable exists by double negating
     -- We can't just return the variable directly because it's not a boolean
     -- The "TTTWinCheckBlocks" hook is only available in the new CR
-    return not not CR_VERSION
+    return not not CR_VERSION, "This event is only available in the new CR"
 end
 
 function EVENT:GetConVars()

@@ -30,7 +30,7 @@ function EVENT:Condition()
         end
     end
 
-    return false
+    return false, "No Jesters or Swappers are alive"
 end
 
 function EVENT:GetConVars()

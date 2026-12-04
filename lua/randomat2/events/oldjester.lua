@@ -36,7 +36,7 @@ function EVENT:Condition()
         end
     end
 
-    return false
+    return false, "There are no Swappers alive to convert to Jesters"
 end
 
 Randomat:register(EVENT)

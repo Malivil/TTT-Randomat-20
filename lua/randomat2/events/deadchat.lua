@@ -23,7 +23,7 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    return cvars.Bool("ttt_limit_spectator_chat", false) or cvars.Bool("ttt_spectators_chat_globally", false)
+    return cvars.Bool("ttt_limit_spectator_chat", false) or cvars.Bool("ttt_spectators_chat_globally", false), "Dead chat is already enabled"
 end
 
 Randomat:register(EVENT)

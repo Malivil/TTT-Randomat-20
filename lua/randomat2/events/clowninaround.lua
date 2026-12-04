@@ -32,7 +32,7 @@ end
 function EVENT:Condition()
     -- Don't allow this if there is no Clown enabled
     if not Randomat:CanRoleSpawn(ROLE_CLOWN) then
-        return false
+        return false, "Clown role is disabled"
     end
 
     -- Only run if there is at least one Jester living
@@ -42,7 +42,7 @@ function EVENT:Condition()
         end
     end
 
-    return false
+    return false, "No Jesters or Swappers are alive"
 end
 
 Randomat:register(EVENT)

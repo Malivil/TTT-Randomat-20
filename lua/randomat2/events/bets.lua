@@ -106,11 +106,11 @@ end
 
 function EVENT:Condition()
     -- The "TTTWinCheckBlocks" hook is only available in the new CR
-    if not CR_VERSION then return false end
+    if not CR_VERSION then return false, "This event is only available in the new CR" end
 
     for _, p in ipairs(self:GetAlivePlayers()) do
         if p:IsJester() then
-            return false
+            return false, "A Jester is alive"
         end
     end
     return true

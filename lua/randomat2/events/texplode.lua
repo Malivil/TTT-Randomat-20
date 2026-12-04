@@ -78,7 +78,7 @@ function EVENT:Condition()
         end
     end
 
-    return false
+    return false, "There are no traitors in the round"
 end
 
 function EVENT:GetConVars()

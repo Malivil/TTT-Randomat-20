@@ -81,7 +81,7 @@ function EVENT:Condition()
     end
 
     -- Don't start this event on maps that are on the blocklist
-    return not table.HasValue(blocklist, game.GetMap())
+    return not table.HasValue(blocklist, game.GetMap()), "This map is on the blocklist for this event"
 end
 
 Randomat:register(EVENT)

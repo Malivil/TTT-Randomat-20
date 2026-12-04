@@ -77,7 +77,7 @@ end
 function EVENT:Condition()
     -- Don't allow this if Mercenary is disabled
     if Randomat:CanRoleSpawn(ROLE_MERCENARY) then
-        return false
+        return false, "Mercenary is disabled, so this event cannot run"
     end
 
     local choose = CanChooseRole()
@@ -94,8 +94,13 @@ function EVENT:Condition()
         end
     end
 
-    -- Only run this event if we have Innocents, don't have a Mercenary, and either aren't letting the target choose or don't have a Killer
-    return has_inno and not has_merc and (not choose or not has_kil)
+    if not has_inno then
+        return false, "There are no innocent players in the round"
+    elseif has_merc then
+        return false, "There is already a Mercenary in the round"
+    end
+
+    return not choose or not has_kil, "There is already a Killer in the round"
 end
 
 function EVENT:GetConVars()

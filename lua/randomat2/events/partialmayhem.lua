@@ -29,11 +29,17 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    if not CR_VERSION then return end
+    -- Required for IsSameTeam function
+    if not CR_VERSION then return false, "This event is only available in the new CR" end
 
     -- 'Contagious Morality' + this event causes rocket propelled corpses because
     -- the player that is killed keeps exploding as they change role over and over
-    return not Randomat:IsEventActive("contagiousmorality") and not Randomat:IsEventActive("mayhem")
+    if not Randomat:IsEventActive("contagiousmorality") then
+        return false, "Conflicting event found: contagiousmorality"
+    elseif not Randomat:IsEventActive("mayhem") then
+        return false, "Conflicting event found: mayhem"
+    end
+    return true
 end
 
 Randomat:register(EVENT)

@@ -57,13 +57,13 @@ function EVENT:Condition()
     for _, v in ipairs(self:GetAlivePlayers()) do
         -- If there is a detraitor or a promoted impersonator, don't run this because it makes their jobs too easy
         if Randomat:IsEvilDetectiveLike(v) then
-            return false
+            return false, "There is an evil detective in the round"
         elseif Randomat:IsGoodDetectiveLike(v) then
             has_detective = true
         end
     end
 
-    return has_detective
+    return has_detective, "There are no good detectives in the round"
 end
 
 function EVENT:GetConVars()

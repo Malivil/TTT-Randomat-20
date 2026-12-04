@@ -69,23 +69,23 @@ end
 
 function EVENT:Condition()
     if not Randomat:CanRoleSpawn(ROLE_ZOMBIE) then
-        return false
+        return false, "Zombie role is disabled"
     end
 
     local has_detective = false
     for _, v in ipairs(self:GetAlivePlayers()) do
         -- If there is a detraitor or a promoted impersonator, don't run this because it makes their jobs too easy
         if Randomat:IsEvilDetectiveLike(v) then
-            return false
+            return false, "There is an evil detective in the round"
         -- Also makes it too easy for the Mad Scientist
         elseif v:GetRole() == ROLE_MADSCIENTIST then
-            return false
+            return false, "There is a Mad Scientist in the round"
         elseif Randomat:IsGoodDetectiveLike(v) then
             has_detective = true
         end
     end
 
-    return has_detective
+    return has_detective, "There are no detectives in the round"
 end
 
 function EVENT:GetConVars()

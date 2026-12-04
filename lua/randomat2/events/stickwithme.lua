@@ -140,7 +140,7 @@ end
 
 function EVENT:Condition()
     -- Only run this if there is an even number of players
-    return #self:GetAlivePlayers() % 2 == 0
+    return #self:GetAlivePlayers() % 2 == 0, "There is an odd number of players in the round, which would leave one player without a partner"
 end
 
 function EVENT:GetConVars()

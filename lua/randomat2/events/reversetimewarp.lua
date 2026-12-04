@@ -30,7 +30,7 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    return not Randomat:IsEventActive("timewarp")
+    return not Randomat:IsEventActive("timewarp"), "Conflicting event found: timewarp"
 end
 
 function EVENT:GetConVars()

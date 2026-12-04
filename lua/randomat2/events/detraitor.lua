@@ -38,7 +38,7 @@ function EVENT:Condition()
     -- Make sure the Impersonator or Detraitor exists
     local evil_exists = Randomat:CanRoleSpawn(ROLE_IMPERSONATOR) or Randomat:CanRoleSpawn(ROLE_DETRAITOR)
     if not evil_exists then
-        return false
+        return false, "No evil detective role exists"
     end
 
     -- Only run if there is at least one good detective-like player living and no bad detective-like players living
@@ -52,7 +52,7 @@ function EVENT:Condition()
         end
     end
 
-    return has_good and not has_bad
+    return has_good and not has_bad, "There are no living good detectives or there is already an evil detective"
 end
 
 Randomat:register(EVENT)

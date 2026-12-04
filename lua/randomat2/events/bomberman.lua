@@ -30,7 +30,7 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    return not Randomat:IsEventActive("barrelinjustice")
+    return not Randomat:IsEventActive("barrelinjustice"), "Conflicting event found: barrelinjustice"
 end
 
 Randomat:register(EVENT)

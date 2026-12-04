@@ -57,12 +57,13 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    local deputy_enabled = Randomat:CanRoleSpawn(ROLE_DEPUTY)
-    local impersonator_enabled = Randomat:CanRoleSpawn(ROLE_IMPERSONATOR)
+    if not CR_VERSION then return false, "This event is only available in the new CR" end
 
-    -- If one of the roles isn't enabled, don't allow this event
-    if not deputy_enabled or not impersonator_enabled then
-        return false
+    if not Randomat:CanRoleSpawn(ROLE_DEPUTY) then
+        return false, "Deputy is not enabled"
+    end
+    if not Randomat:CanRoleSpawn(ROLE_IMPERSONATOR) then
+        return false, "Impersonator is not enabled"
     end
 
     -- Don't do this if we already have a deputy or impersonator or there aren't enough innocents (specifically detectives) and traitors alive
@@ -71,7 +72,7 @@ function EVENT:Condition()
     for _, p in ipairs(self:GetAlivePlayers()) do
         local role = p:GetRole()
         if role == ROLE_DEPUTY or role == ROLE_IMPERSONATOR then
-            return false
+            return false, "A player is already a Deputy or Impersonator"
         end
 
         if Randomat:IsDetectiveTeam(p) then
@@ -81,7 +82,7 @@ function EVENT:Condition()
         end
     end
 
-    return innocent_count > 1 and traitor_count > 1
+    return innocent_count > 1 and traitor_count > 1, "Not enough innocents or traitors alive"
 end
 
 Randomat:register(EVENT)

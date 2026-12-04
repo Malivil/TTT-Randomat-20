@@ -328,15 +328,15 @@ end
 
 function EVENT:Condition()
     -- Don't use ragdoll because it messes with the prop stuff
-    if Randomat:IsEventActive("ragdoll") then return false end
+    if Randomat:IsEventActive("ragdoll") then return false, "Conflicting event found: ragdoll" end
     -- Don't mess around with shop items when the shop is mostly unusable
-    if Randomat:IsEventActive("blackmarket") then return false end
+    if Randomat:IsEventActive("blackmarket") then return false, "Conflicting event found: blackmarket" end
 
     PopulateWeaponId()
-    if util.WeaponForClass(weaponid) == nil then return false end
+    if util.WeaponForClass(weaponid) == nil then return false, "Prop Disguiser not found" end
 
     -- Only run this if there are actual props
-    if (table.Count(ents.FindByClass("prop_physics*")) + table.Count(ents.FindByClass("prop_dynamic"))) < 5 then return false end
+    if (table.Count(ents.FindByClass("prop_physics*")) + table.Count(ents.FindByClass("prop_dynamic"))) < 5 then return false, "Not enough props on the map" end
 
     -- Only run if there are multiple traitors remaining
     local t_count = 0
@@ -346,7 +346,7 @@ function EVENT:Condition()
         end
     end
 
-    return t_count > 1
+    return t_count > 1, "There are not enough traitors in the round"
 end
 
 function EVENT:GetConVars()

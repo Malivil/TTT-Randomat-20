@@ -51,9 +51,9 @@ end
 function EVENT:Condition()
     -- Make sure there are explosive barrels on the map
     local barrelEnts = EntsFindByModel("models/*/oildrum001_explosive.mdl")
-    if #barrelEnts == 0 then return false end
+    if #barrelEnts == 0 then return false, "No explosive barrels found on the map" end
 
-    return not Randomat:IsEventActive("bomberman")
+    return not Randomat:IsEventActive("bomberman"), "Conflicting event found: bomberman"
 end
 
 function EVENT:GetConVars()

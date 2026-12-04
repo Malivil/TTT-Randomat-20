@@ -39,7 +39,7 @@ end
 
 function EVENT:Condition()
     -- The "TTTScoringWinTitle" hook is only available in the new CR
-    if not CR_VERSION then return false end
+    if not CR_VERSION then return false, "This event is only available in the new CR" end
 
     for _, p in ipairs(self:GetAlivePlayers()) do
         if p:GetRole() == ROLE_JESTER then
@@ -47,7 +47,7 @@ function EVENT:Condition()
         end
     end
 
-    return false
+    return false, "No Jesters are alive"
 end
 
 Randomat:register(EVENT)

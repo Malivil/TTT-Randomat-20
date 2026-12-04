@@ -92,11 +92,11 @@ end
 
 function EVENT:Condition()
     -- Don't run this event if there are zombies because it makes their role basically impossible
-    -- Don't both running the check if zombies don't exist though
-    if ROLE_ZOMBIE ~= -1 then
+    -- Don't bother running the check if zombies don't exist though
+    if ROLE_ZOMBIE and ROLE_ZOMBIE ~= Randomat.MISSING_ROLE then
         for _, v in player.Iterator() do
             if v:GetRole() == ROLE_ZOMBIE then
-                return false
+                return false, "There is a zombie in the round"
             end
         end
     end

@@ -69,15 +69,14 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    -- The Loot Goblin role is only available in the new CR
-    if not CR_VERSION then return false end
+    if not ROLE_LOOTGOBLIN or ROLE_LOOTGOBLIN == Randomat.MISSING_ROLE then return false end
 
     local vanilla_innocent = 0
     local innocent = 0
     for _, p in player.Iterator() do
         -- Don't run if there is already a Loot Goblin this round
         if p:IsLootGoblin() then
-            return false
+            return false, "A Loot Goblin is already in this round"
         -- Count the living innocents
         elseif Randomat:IsInnocentTeam(p) and p:Alive() and not p:IsSpec() then
             innocent = innocent + 1
@@ -88,7 +87,7 @@ function EVENT:Condition()
     end
 
     -- Only run this if we have a vanilla Innocent and they aren't the last one on their team
-    return vanilla_innocent > 0 and innocent > vanilla_innocent
+    return vanilla_innocent > 0 and innocent > vanilla_innocent, "Not enough vanilla innocents available"
 end
 
 function EVENT:GetConVars()

@@ -58,12 +58,12 @@ function EVENT:Condition()
     local has_innocent = false
     for _, v in ipairs(self:GetAlivePlayers()) do
         if Randomat:IsJesterTeam(v) then
-            return false
+            return false, "There is a jester in the round"
         elseif Randomat:IsInnocentTeam(v, true) then
             has_innocent = true
         end
     end
-    return has_innocent
+    return has_innocent, "There are no innocent players in the round"
 end
 
 function EVENT:GetConVars()

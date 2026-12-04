@@ -102,7 +102,7 @@ end
 function EVENT:Condition()
     for _, v in ipairs(self:GetAlivePlayers()) do
         if v:GetRole() == ROLE_JESTER then
-            return false
+            return false, "There is a Jester in the round"
         end
     end
 

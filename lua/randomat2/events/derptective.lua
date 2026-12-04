@@ -106,8 +106,7 @@ function EVENT:Condition()
             return true
         end
     end
-
-    return false
+    return false, "No detectives are alive"
 end
 
 function EVENT:GetConVars()

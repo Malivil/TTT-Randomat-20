@@ -68,7 +68,7 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    return not Randomat:IsEventActive("privacy")
+    return not Randomat:IsEventActive("privacy"), "Conflicting event found: privacy"
 end
 
 function EVENT:GetConVars()

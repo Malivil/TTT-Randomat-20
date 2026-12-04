@@ -42,7 +42,7 @@ function EVENT:Condition()
         end
     end
 
-    return false
+    return false, "No traitor team members found"
 end
 
 function EVENT:GetConVars()

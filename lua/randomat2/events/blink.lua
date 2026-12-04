@@ -41,7 +41,7 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    return util.WeaponForClass("ttt_weeping_angel") ~= nil
+    return util.WeaponForClass("ttt_weeping_angel") ~= nil, "The Weeping Angel weapon is not installed"
 end
 
 function EVENT:GetConVars()

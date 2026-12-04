@@ -22,8 +22,8 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    -- Don't allow this event to be triggered by other Random-inducing events like Randomn xN
-    if not GetConVar("randomat_intensifies_triggerbyotherrandom"):GetBool() and Randomat:IsEventActive("randomxn") then return false end
+    -- Don't allow this event to be triggered by other Random-inducing events like Random xN
+    if not GetConVar("randomat_intensifies_triggerbyotherrandom"):GetBool() and Randomat:IsEventActive("randomxn") then return false, "This event cannot be triggered by other random events" end
     return true
 end
 

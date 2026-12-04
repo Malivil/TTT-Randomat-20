@@ -37,7 +37,7 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    return not Randomat:IsEventActive("communist")
+    return not Randomat:IsEventActive("communist"), "Conflicting event found: communist"
 end
 
 Randomat:register(EVENT)

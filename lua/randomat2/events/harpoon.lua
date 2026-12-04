@@ -81,7 +81,7 @@ end
 
 function EVENT:Condition()
     PopulateWeaponId()
-    return util.WeaponForClass(weaponid) ~= nil
+    return util.WeaponForClass(weaponid) ~= nil, "The weapon '" .. weaponid .. "' does not exist on this server"
 end
 
 function EVENT:GetConVars()

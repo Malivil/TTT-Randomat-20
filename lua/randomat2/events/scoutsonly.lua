@@ -125,7 +125,7 @@ end
 function EVENT:Condition()
     for _, p in ipairs(self:GetAlivePlayers()) do
         if Randomat:IsJesterTeam(p) then
-            return false
+            return false, "There is a jester in the round"
         end
     end
     return true

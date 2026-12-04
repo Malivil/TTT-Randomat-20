@@ -28,8 +28,11 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    -- Only run this if we can overwrite the function that makes it all work and there are traitor buttons on this map
-    return type(plymeta.CanUseTraitorButton) == "function" and #ents.FindByClass("ttt_traitor_button") > 0
+    -- Required for CanUseTraitorButton function
+    if not CR_VERSION then return false, "This event is only available in the new CR" end
+
+    -- Only run this if there are traitor buttons on this map
+    return #ents.FindByClass("ttt_traitor_button") > 0, "There are no traitor buttons on this map"
 end
 
 Randomat:register(EVENT)

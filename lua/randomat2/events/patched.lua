@@ -41,7 +41,11 @@ function EVENT:Condition()
         end
     end
 
-    return glitch and i > 1
+    if not glitch then
+        return false, "There are no Glitches in the round"
+    end
+
+    return i > 1, "There are not enough innocent players in the round"
 end
 
 function EVENT:GetConVars()

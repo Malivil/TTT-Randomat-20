@@ -37,15 +37,13 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    -- Don't run this event if this ConVar doesn't exist
-    -- It indicates that the version of Custom Roles being run doesn't support multiple Jesters
-    if not ConVarExists("ttt_jester_win_by_traitors") then
-        return false
+    if not CR_VERSION then
+        return false, "This event requires the version of Custom Roles that supports multiple Jesters"
     end
 
     -- Don't run this event if Jesters don't win when they are killed by traitors
     if not GetConVar("ttt_jester_win_by_traitors"):GetBool() then
-        return false
+        return false, "This event requires the Jester role to win when killed by traitors"
     end
 
     local has_detective = false
@@ -57,7 +55,7 @@ function EVENT:Condition()
             has_traitor = true
         end
     end
-    return has_traitor and has_detective
+    return has_traitor and has_detective, "Not enough traitors or detectives alive"
 end
 
 Randomat:register(EVENT)

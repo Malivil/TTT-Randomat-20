@@ -24,7 +24,7 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    return ConVarExists("multijump_default_jumps")
+    return ConVarExists("multijump_default_jumps"), "The Double Jump addon is not installed, which is required for this event to work"
 end
 
 function EVENT:GetConVars()

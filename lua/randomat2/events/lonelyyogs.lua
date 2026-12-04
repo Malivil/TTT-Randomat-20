@@ -96,7 +96,7 @@ function EVENT:Condition()
         end
     end
 
-    return true
+    return true, "There is a vampire in the round, which would prevent them from using their fangs"
 end
 
 function EVENT:GetConVars()

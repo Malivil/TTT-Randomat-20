@@ -38,13 +38,21 @@ function EVENT:Condition()
             if v:GetRole() == ROLE_INNOCENT then
                 vanilla = true
             end
+            -- Require a glitch so it's not obvious if the new player is changed to a glitch and communication is suddenly disabled
             if v:GetRole() == ROLE_GLITCH then
                 glitch = true
             end
         end
     end
 
-    return vanilla and glitch and i > 1
+    if not vanilla then
+        return false, "No vanilla innocents found"
+    end
+    if not glitch then
+        return false, "No glitches found"
+    end
+
+    return i > 1, "Not enough players to change roles"
 end
 
 function EVENT:GetConVars()

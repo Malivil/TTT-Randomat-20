@@ -54,10 +54,9 @@ end
 
 function EVENT:Condition()
     for _, p in ipairs(self:GetAlivePlayers()) do
-        if Randomat:IsGoodDetectiveLike(p) then return true end
-        if Randomat:IsEvilDetectiveLike(p) then return true end
+        if Randomat:IsDetectiveLike(p) then return true end
     end
-    return false
+    return false, "No detectives are alive"
 end
 
 function EVENT:GetConVars()

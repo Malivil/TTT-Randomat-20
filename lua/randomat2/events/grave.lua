@@ -102,11 +102,11 @@ function EVENT:Condition()
     if ConVarExists("ttt_madscientist_enabled") then
         for _, p in player.Iterator() do
             if p:GetRole() == ROLE_MADSCIENTIST then
-                return false
+                return false, "A Mad Scientist is alive"
             end
         end
     end
-    return ConVarExists("ttt_zombie_enabled")
+    return ConVarExists("ttt_zombie_enabled"), "The Zombie role does not exist on this server"
 end
 
 function EVENT:GetConVars()

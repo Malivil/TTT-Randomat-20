@@ -31,7 +31,7 @@ end
 function EVENT:Condition()
     -- Don't allow this if there is no Glitch enabled
     if not Randomat:CanRoleSpawn(ROLE_GLITCH) then
-        return false
+        return false, "The Glitch is not enabled"
     end
 
     local tcount = 0
@@ -46,7 +46,7 @@ function EVENT:Condition()
     end
 
     -- Only run this if the traitor team has more than 2 players and at least one of them is a vanilla traitor
-    return teamcount > 2 and tcount > 0
+    return teamcount > 2 and tcount > 0, "Not enough traitor team members or Traitor role players"
 end
 
 Randomat:register(EVENT)

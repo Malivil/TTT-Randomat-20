@@ -35,9 +35,12 @@ end
 
 function EVENT:Condition()
     -- Don't allow this event to run multiple times
-    if not GetConVar("randomat_randomxn_multiple"):GetBool() and Randomat:IsEventActive("randomxn") then return false end
+    if not GetConVar("randomat_randomxn_multiple"):GetBool() and Randomat:IsEventActive("randomxn") then
+        return false, "Conflicting event found: randomxn"
     -- Don't allow this event to be triggered by other Random-inducing events like Randomness Intensifies
-    if not GetConVar("randomat_randomxn_triggerbyotherrandom"):GetBool() and Randomat:IsEventActive("intensifies") then return false end
+    elseif not GetConVar("randomat_randomxn_triggerbyotherrandom"):GetBool() and Randomat:IsEventActive("intensifies") then
+        return false, "Conflicting event found: intensifies"
+    end
     return true
 end
 

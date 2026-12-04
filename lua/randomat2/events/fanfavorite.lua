@@ -137,7 +137,7 @@ function EVENT:End()
 end
 
 function EVENT:Condition()
-    return #self:GetDeadPlayers() > 1
+    return #self:GetDeadPlayers() > 1, "Not enough dead players to vote for"
 end
 
 function EVENT:GetConVars()

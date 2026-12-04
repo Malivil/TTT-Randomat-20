@@ -45,7 +45,7 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    return not ConVarExists("ttt_disable_headshots") or not GetConVar("ttt_disable_headshots"):GetBool()
+    return not ConVarExists("ttt_disable_headshots") or not GetConVar("ttt_disable_headshots"):GetBool(), "Headshots are disabled in the server settings"
 end
 
 Randomat:register(EVENT)

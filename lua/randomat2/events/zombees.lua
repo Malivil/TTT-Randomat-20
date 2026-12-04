@@ -47,7 +47,12 @@ function EVENT:Begin()
 end
 
 function EVENT:Condition()
-    return Randomat:CanEventRun("bees") and Randomat:CanEventRun("grave")
+    if not Randomat:IsEventActive("bees") then
+        return false, "Conflicting event found: bees"
+    elseif not Randomat:IsEventActive("grave") then
+        return false, "Conflicting event found: grave"
+    end
+    return true
 end
 
 function EVENT:GetConVars()

@@ -67,7 +67,7 @@ end
 
 function EVENT:Condition()
     -- "Secret" makes this event kill the target without warning
-    if Randomat:IsEventActive("secret") then return false end
+    if Randomat:IsEventActive("secret") then return false, "Conflicting event found: secret" end
 
     local traitorsonly = GetConVar("randomat_ransom_traitorsonly"):GetBool()
     -- Don't run this event if there aren't any players who are able to buy
@@ -76,7 +76,7 @@ function EVENT:Condition()
             return true
         end
     end
-    return false
+    return false, "No eligible players found"
 end
 
 function EVENT:GetConVars()
