@@ -76,7 +76,9 @@ All methods below are automatically defined for every event but events can overr
 **EVENT:Condition()** - Called when the Randomat is attempting to determine if an event can be started.\
 *Realm:* Server
 
-*Returns:* `true` by default, meaning an event should run. If overridden and changed to return `false`, this event will never start
+*Returns:*
+- *canRun* - Whether this event should run *(Defaults to `true`)*
+- *reason* - A message explaining why this event cannot run *(Optional, defaults to `"Condition not met"`)*
 
 **EVENT:DisableRoundEndSounds()** - Disables the various methods that normally would play sounds at the end of the round. Credit to The Stig.\
 *Realm:* Server

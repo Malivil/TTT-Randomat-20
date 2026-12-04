@@ -502,7 +502,9 @@ function Randomat:CanEventRun(event, ignore_history)
     end
 
     if not event:Enabled() then return false, "Not enabled" end
-    if not event:Condition() then return false, "Condition not fulfilled" end
+
+    can_run, reason = event:Condition()
+    if not can_run then return false, reason or "Condition not fulfilled" end
 
     -- Check there are enough players
     local min_players = GetConVar("ttt_randomat_" .. event.Id .. "_min_players"):GetInt()
