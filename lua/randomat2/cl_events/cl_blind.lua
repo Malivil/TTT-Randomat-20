@@ -1,20 +1,14 @@
 local EVENT = {}
 EVENT.id = "blind"
 
-local function RemoveHook()
-    hook.Remove("HUDPaint", "BlindPlayer")
-end
-
 function EVENT:Begin()
-    hook.Add("HUDPaint", "BlindPlayer", function()
-        if Randomat.Client:Alive() and Randomat:IsTraitorTeam(Randomat.Client) then
+    self:AddHook("HUDPaint", "BlindPlayer", function()
+        if Randomat.Client:Alive() and not Randomat.Client:IsSpec() and Randomat:IsTraitorTeam(Randomat.Client) then
             surface.SetDrawColor(0, 0, 0, 255)
             surface.DrawRect(0, 0, ScrW(), ScrH())
         end
     end)
 end
-
-EVENT.End = RemoveHook
 
 Randomat:register(EVENT)
 
